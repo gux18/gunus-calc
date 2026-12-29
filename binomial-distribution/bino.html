@@ -13,28 +13,47 @@
     <h1>이항분포</h1>
     </div>
 
-    <div>
+    <div class="parameter-controls">
+    <div class="parameter-control">
     <label for="n">시행횟수</label>
-    <input type="text" id="n">
+    <input type="text" id="n" value="10">
+    <input type="range" id="n-slider" min="1" max="500" step="1" value="10" aria-label="시행횟수 슬라이더">
+    <output id="n-value" for="n-slider">10</output>
+    </div>
+    <div class="parameter-control">
     <label for="p">성공확률</label>
-    <input type="text" id="p">
+    <input type="text" id="p" value="0.5">
+    <input type="range" id="p-slider" min="0" max="1" step="0.001" value="0.5" aria-label="성공확률 슬라이더">
+    <output id="p-value" for="p-slider">0.500</output>
+    </div>
+    <div class="parameter-control">
     <label for="k">성공횟수</label>
-    <input type="text" id="k">
+    <input type="text" id="k" value="5">
+    <input type="range" id="k-slider" min="0" max="10" step="1" value="5" aria-label="성공횟수 슬라이더">
+    <output id="k-value" for="k-slider">5 / 10</output>
+    </div>
     </div>
     <!-- 성공 횟수를 여러 개(특정 범위) 확인할 수 있도록 변경-->
     <div>
     <button id="calc">계산</button>
     </div>
 
-    <p></p>
-    <canvas id="myCanvas" width="800" height="450"></canvas>
-
     <div class="result">
-    <p id="B">B(n, p)</p>
-    <p id="mu">&mu; = np</p>
-    <p id="sigma">&sigma; = √(npq)   (q=1-p)</p>
+    <p id="B">B(n, p) =></p>
+    <p id="mu">&mu; = np  /</p>
+    <p id="sigma">&sigma; = √(npq)   (q=1-p)  /</p>
     <p id="prob">P(X=k) = nCk*(p^k)*(q^n-k)</p>
     </div>
+
+    <div class="scale-control">
+    <label for="scale">세로 스케일</label>
+    <input type="range" id="scale" min="10" max="100" value="100">
+    <output id="scale-value" for="scale">100%</output>
+    </div>
+
+    <canvas id="myCanvas" width="800" height="450"></canvas>
+
+    
     <p id="credit">By Gunu</p>
 
     <script src="bino.js"></script>

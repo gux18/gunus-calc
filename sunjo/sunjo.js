@@ -41,37 +41,43 @@ function permu_rep(num1, num2) {
 }
 
 function combi_rep(num1, num2) {
+    if (num1 === 0) {
+        return num2 === 0 ? 1 : 0;
+    }
     return combi(num1 + num2 - 1, num2);
 }
 
 btn.addEventListener("click", () => {
-    var num1 = Math.floor( Math.abs( Number(document.getElementById("num1").value)));
-    var num2 = Math.floor( Math.abs( Number(document.getElementById("num2").value)));
+    var num1 = Number(document.getElementById("num1").value);
+    var num2 = Number(document.getElementById("num2").value);
     const oper = document.getElementById("operator").value;
     var output;
 
-    if (isNaN(num1) || isNaN(num2)) {
-        para.textContent = ':('
-        document.getElementById("num1").textContent = ''
-        document.getElementById("num2").textContent = ''
+    if (
+        document.getElementById("num1").value.trim() === '' ||
+        document.getElementById("num2").value.trim() === '' ||
+        !Number.isInteger(num1) || num1 < 0 ||
+        !Number.isInteger(num2) || num2 < 0
+    ) {
+        alert('잘못된 값입니다.');
+        return;
     }
-    else {
-        switch (oper) {
-            case 'P': output = Math.round(permu(num1, num2));
-                break;
-            case 'C': output = Math.round(combi(num1, num2));
-                break;
-            case 'Π': output = Math.round(permu_rep(num1, num2));
-                break;
-            case 'H': output = Math.round(combi_rep(num1, num2));
-                break;
-        }
 
-        if (output === 0) {
-                output = "too big (over 10^20) :("
-        }
-
-        para.textContent = num1 + oper + num2 + ' = ' + output
+    switch (oper) {
+        case 'P': output = Math.round(permu(num1, num2));
+            break;
+        case 'C': output = Math.round(combi(num1, num2));
+            break;
+        case 'Π': output = Math.round(permu_rep(num1, num2));
+            break;
+        case 'H': output = Math.round(combi_rep(num1, num2));
+            break;
     }
+
+    if (output === 0 && !(oper === 'H' && num1 === 0 && num2 > 0)) {
+            output = "too big (over 10^20) :("
+    }
+
+    para.textContent = num1 + oper + num2 + ' = ' + output
 }
 )

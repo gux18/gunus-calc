@@ -4,7 +4,31 @@ input {
     color: white;
 }
 
-.result  {
-    /*display: block;*/
+.parameter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
     margin-bottom: 10px;
+}
+
+.parameter-control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.parameter-control input[type="range"] {
+    width: 200px;
+}
+
+.result  {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.scale-control input {
+    width: 200px;
 }
