@@ -4,6 +4,11 @@ input {
     color: white;
 }
 
+input[type="range"] {
+    accent-color: skyblue;
+    background-color: transparent;
+}
+
 .parameter-controls {
     display: flex;
     flex-wrap: wrap;
